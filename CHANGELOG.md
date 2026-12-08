@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.0
+
+### Added
+
+- `FeedEntry.thumbnailWidth` / `thumbnailHeight` (from `media:thumbnail`, e.g. PeerTube) and `FeedMedia.width` / `height` (from `media:content`), when the feed gives both as positive integers.
+
+### Changed
+
+- Images and videos render `width` and `height` attributes to avoid layout shifts: `48×48` for the feed avatar, `24×24` for the author avatar, the feed's size for thumbnails and attachments when known, and `640×360` for videos without one. **If your CSS sets only a width on these elements, add `height: auto`**, otherwise the attribute fixes the height (see the README).
+- `<video>` and `<audio>` get `loading="lazy"`, so supporting browsers defer the poster and media requests until the player nears the viewport; other browsers ignore it and keep `preload="none"`.
+
 ## 2.0.2
 
 ### Security
