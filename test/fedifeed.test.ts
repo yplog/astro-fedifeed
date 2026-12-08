@@ -94,6 +94,9 @@ describe("FediFeed", () => {
     expect(html).toContain("<img");
     expect(html).toContain('alt="A cat on a keyboard"');
     expect(html).toContain("https://example.social/media/cat.jpg");
+    expect(html).toMatch(
+      /<img[^>]*src="https:\/\/example.social\/media\/cat.jpg"[^>]*width="800" height="600"/,
+    );
   });
 
   it("links attachments that are not images, video or audio", async () => {
@@ -122,7 +125,27 @@ describe("FediFeed", () => {
     const html = await render();
     expect(html).toContain("<video");
     expect(html).toContain('poster="https://example.social/media/anim.png"');
+    // No usable size in the feed: 16:9 default, lazy-loaded
+    expect(html).toMatch(
+      /<video[^>]*width="640" height="360"[^>]*loading="lazy"/,
+    );
     expect(html).not.toContain("javascript:");
+  });
+
+  it("renders lazy-loaded audio with controls", async () => {
+    mockFetch(`<?xml version="1.0"?>
+      <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>
+        <title>x</title><link>https://example.social/@test</link>
+        <item>
+          <link>https://example.social/@test/10</link>
+          <pubDate>Fri, 03 Oct 2025 12:00:00 +0000</pubDate>
+          <description>&lt;p&gt;Song&lt;/p&gt;</description>
+          <media:content url="https://example.social/media/a.mp3" type="audio/mpeg" medium="audio"/>
+        </item>
+      </channel></rss>`);
+    expect(await render()).toMatch(
+      /<audio[^>]*src="https:\/\/example.social\/media\/a.mp3"[^>]*controls[^>]*preload="none"[^>]*loading="lazy"/,
+    );
   });
 
   it("skips media with `media={false}`", async () => {
@@ -308,7 +331,7 @@ describe("FediFeed", () => {
     });
     expect(html).toMatch(/<header[^>]*class="fh"/);
     expect(html).toMatch(
-      /<img[^>]*class="fa"[^>]*src="https:\/\/example.social\/avatars\/test.png"/,
+      /<img[^>]*class="fa"[^>]*src="https:\/\/example.social\/avatars\/test.png"[^>]*width="48" height="48"/,
     );
     expect(html).toContain("Test User");
     expect(html).toContain("Public posts from @test@example.social");
@@ -369,6 +392,9 @@ describe("FediFeed", () => {
     );
     expect(html).toMatch(/class="au"/);
     expect(html).toMatch(/<a[^>]*class="an"[^>]*>\s*Other\s*<\/a>/);
+    expect(html).toMatch(
+      /<img[^>]*src="https:\/\/other.social\/o.png"[^>]*width="24" height="24"/,
+    );
     expect(html).not.toContain("See more");
     expect(html.match(/<header/g)?.length).toBeGreaterThanOrEqual(2);
   });
@@ -432,7 +458,7 @@ describe("FediFeed", () => {
     );
     expect(html).toContain("Making of: the first video");
     expect(html).toMatch(
-      /<img class="th" src="https:\/\/tube.example\/lazy-static\/thumbnails\/abc123.jpg"/,
+      /<img class="th" src="https:\/\/tube.example\/lazy-static\/thumbnails\/abc123.jpg"[^>]*width="1400" height="1400"/,
     );
     expect(html).toContain("A look behind the scenes of our first video.");
     expect(html).not.toContain("Science &amp; Technology");

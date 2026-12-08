@@ -27,11 +27,26 @@ function text(value: unknown): string {
 /** An http(s) URL from an XML value, or "". */
 const xmlUrl = (value: unknown) => safeUrl(text(value));
 
-function firstThumbnail(raw: Raw): string {
-  return xmlUrl(
-    ((raw["media:thumbnail"] as Raw[] | undefined) ?? [])[0]?.["@_url"],
-  );
+/** A positive integer from an XML attribute, e.g. `width="1280"`. */
+function dimension(value: unknown): number | undefined {
+  const n = Number(text(value));
+  return Number.isInteger(n) && n > 0 ? n : undefined;
 }
+
+/** `width` and `height` when both are positive integers. */
+function size(
+  raw: Raw | undefined,
+): { width: number; height: number } | undefined {
+  const width = dimension(raw?.["@_width"]);
+  const height = dimension(raw?.["@_height"]);
+  return width && height ? { width, height } : undefined;
+}
+
+function thumbnailOf(raw: Raw): Raw | undefined {
+  return ((raw["media:thumbnail"] as Raw[] | undefined) ?? [])[0];
+}
+
+const firstThumbnail = (raw: Raw) => xmlUrl(thumbnailOf(raw)?.["@_url"]);
 
 /**
  * Atom `<link>`: a single element or a list, with `rel` missing or
@@ -66,6 +81,7 @@ function parseMedia(raw: Raw): FeedMedia | null {
     medium,
     description: text(raw["media:description"]),
     sensitive: text(raw["media:rating"]) === "adult",
+    ...size(raw),
     ...(thumbnail && { thumbnail }),
   };
 }
@@ -83,12 +99,18 @@ function entry(
 ): FeedEntry {
   const title = text(item.title).trim();
   const thumbnail = firstThumbnail(item);
+  const thumbnailSize = size(thumbnailOf(item));
   const embed = xmlUrl((item["media:embed"] as Raw | undefined)?.["@_url"]);
   return {
     ...fields,
     media: parseMediaList(item),
     ...(title && { title }),
     ...(thumbnail && { thumbnail }),
+    ...(thumbnail &&
+      thumbnailSize && {
+        thumbnailWidth: thumbnailSize.width,
+        thumbnailHeight: thumbnailSize.height,
+      }),
     ...(embed && { embed }),
   };
 }

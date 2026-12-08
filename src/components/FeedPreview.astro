@@ -8,6 +8,8 @@ interface Props {
   link: string;
   title?: string;
   thumbnail?: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
   /** Player URL; replaces the thumbnail when it is on the post's origin. */
   embed?: string;
   /** Names the player and the linked thumbnail when there is no title. */
@@ -15,7 +17,16 @@ interface Props {
   classList?: ClassList;
 }
 
-const { link, title, thumbnail, embed, label, classList = {} } = Astro.props;
+const {
+  link,
+  title,
+  thumbnail,
+  thumbnailWidth,
+  thumbnailHeight,
+  embed,
+  label,
+  classList = {},
+} = Astro.props;
 
 // Only https players on the post's own instance are framed.
 const embedSrc =
@@ -44,6 +55,8 @@ const alt = title ?? (link ? label : "");
         class={classList.post__thumbnail}
         src={thumbnail}
         alt={alt}
+        width={thumbnailWidth}
+        height={thumbnailHeight}
         loading="lazy"
       />
     </ExternalLink>
@@ -52,6 +65,8 @@ const alt = title ?? (link ? label : "");
       class={classList.post__thumbnail}
       src={thumbnail}
       alt={alt}
+      width={thumbnailWidth}
+      height={thumbnailHeight}
       loading="lazy"
     />
   ))

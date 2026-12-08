@@ -130,6 +130,20 @@ import type { ClassList } from "astro-fedifeed/types";
 
 Posts marked as sensitive on Mastodon have their media wrapped in a collapsed `<details>` element.
 
+Images and videos carry `width` and `height` attributes so the page doesn't shift
+while they load: avatars are `48×48` (header) and `24×24` (author line), thumbnails
+and attachments use the size from the feed when it has one, and videos fall back to
+`640×360`. Videos and audio are lazy-loaded where the browser supports it. If your
+styles only set a width, add `height: auto` so the attributes keep the aspect ratio
+instead of fixing the height:
+
+```css
+.post img,
+.post video {
+  height: auto;
+}
+```
+
 ## Localization
 
 All texts can be overridden with `labels`; dates follow `locale` and `timeZone`
@@ -264,7 +278,7 @@ const { items } = await parseFeed("https://mastodon.instance/@username.rss");
 
 `items` is `null` when the request fails or the feed is invalid. Both RSS and Atom
 are parsed. Each entry has `link`, `pubDate`, `content` (HTML), `media` and `tags`,
-plus `title`, `thumbnail` and `embed` (the player URL) when the feed has them. `parseFeed` accepts
+plus `title`, `thumbnail` (with `thumbnailWidth` / `thumbnailHeight`) and `embed` (the player URL) when the feed has them; media entries have `width` / `height` when the feed gives both. `parseFeed` accepts
 `{ timeoutMs, cacheTtlMs, retries, retryDelayMs, onError }` as a second argument.
 `parseFeeds([url1, url2], options)` merges feeds the same way as the component
 (`{ items, feeds }`, each item has a `source`), and `filterItems(items, { onlyWithMedia, tag })`

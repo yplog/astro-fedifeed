@@ -28,11 +28,11 @@
       <description>&lt;p&gt;Tagged toot&lt;/p&gt;</description>
       <category>astro</category>
       <category>rss</category>
-      <media:content url="https://example.social/media/cat.jpg" type="image/jpeg" medium="image">
+      <media:content url="https://example.social/media/cat.jpg" type="image/jpeg" medium="image" width="800" height="600">
         <media:rating scheme="urn:simple">nonadult</media:rating>
         <media:description type="plain">A cat on a keyboard</media:description>
       </media:content>
-      <media:content url="https://example.social/media/anim.mp4" type="video/mp4" medium="image">
+      <media:content url="https://example.social/media/anim.mp4" type="video/mp4" medium="image" width="640" height="0">
         <media:thumbnail url="https://example.social/media/anim.png"/>
         <media:description type="plain">An animation</media:description>
       </media:content>
