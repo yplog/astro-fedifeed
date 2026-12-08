@@ -49,10 +49,11 @@ section.demo {
   overflow: hidden;
 }
 
+/* Cut long posts and fade the last lines; the fade is sized in lines, not %. */
 .platform .post__content {
-  max-height: 8.5em;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  max-block-size: 6lh;
+  overflow: clip;
+  mask-image: linear-gradient(to top, transparent, black 3lh);
 }
 
 .platform .post__media img {
@@ -129,6 +130,7 @@ pre {
   display: block;
   margin-bottom: 0.5rem;
   width: 100%;
+  height: auto;
   max-height: 20rem;
   object-fit: cover;
   border-radius: 0.5rem;
@@ -155,6 +157,7 @@ pre {
 
 .post__thumbnail {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 0.5rem;
