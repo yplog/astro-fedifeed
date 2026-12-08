@@ -20,6 +20,8 @@ interface Props {
   title?: string;
   /** Preview image linking to the post, e.g. a PeerTube video thumbnail. */
   thumbnail?: string;
+  thumbnailWidth?: number;
+  thumbnailHeight?: number;
   /** Player URL; replaces the thumbnail with an iframe when it is on the post's origin. */
   embed?: string;
   platform?: Platform;
@@ -41,6 +43,8 @@ const {
   link,
   title,
   thumbnail,
+  thumbnailWidth,
+  thumbnailHeight,
   embed,
   platform = "mastodon",
   labels,
@@ -70,6 +74,8 @@ const dateString = hasDate ? formatDate(date, { locale, timeZone }) : "";
           class={classList.post__author__avatar}
           src={author.image}
           alt=""
+          width="24"
+          height="24"
           loading="lazy"
         />
       )}
@@ -96,6 +102,8 @@ const dateString = hasDate ? formatDate(date, { locale, timeZone }) : "";
     link={link}
     title={title}
     thumbnail={thumbnail}
+    thumbnailWidth={thumbnailWidth}
+    thumbnailHeight={thumbnailHeight}
     embed={embed}
     label={viewLabel}
     classList={classList}

@@ -45,6 +45,8 @@ describe("astro-fedifeed/feed", () => {
       medium: "image",
       description: "A cat on a keyboard",
       sensitive: false,
+      width: 800,
+      height: 600,
     });
     // gifv: MIME type wins over medium="image"; javascript: media is dropped
     expect(tagged?.media).toHaveLength(2);
@@ -52,6 +54,9 @@ describe("astro-fedifeed/feed", () => {
       medium: "video",
       thumbnail: "https://example.social/media/anim.png",
     });
+    // height="0" is not a size: neither dimension is kept
+    expect(tagged?.media[1]).not.toHaveProperty("width");
+    expect(tagged?.media[1]).not.toHaveProperty("height");
     expect(items?.find((i) => i.link.endsWith("/4"))?.media[0].sensitive).toBe(
       true,
     );
@@ -239,6 +244,8 @@ describe("PeerTube RSS", () => {
     expect(video).toMatchObject({
       title: "Making of: the first video",
       thumbnail: "https://tube.example/lazy-static/thumbnails/abc123.jpg",
+      thumbnailWidth: 1400,
+      thumbnailHeight: 1400,
       embed: "https://tube.example/videos/embed/abc123",
       tags: ["Science & Technology"],
     });
@@ -258,6 +265,7 @@ describe("PeerTube RSS", () => {
     for (const item of (await parseFeed(url)).items ?? []) {
       expect(item).not.toHaveProperty("title");
       expect(item).not.toHaveProperty("thumbnail");
+      expect(item).not.toHaveProperty("thumbnailWidth");
       expect(item).not.toHaveProperty("embed");
     }
   });

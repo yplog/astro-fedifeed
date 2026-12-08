@@ -44,6 +44,10 @@ export type FeedMedia = {
   medium: string;
   description: string;
   sensitive: boolean;
+  /** Pixel width, when the feed gives both `width` and `height`. */
+  width?: number;
+  /** Pixel height, when the feed gives both `width` and `height`. */
+  height?: number;
   thumbnail?: string;
 };
 
@@ -66,6 +70,10 @@ export type FeedEntry = {
   title?: string;
   /** Post-level preview image, e.g. a PeerTube video thumbnail. */
   thumbnail?: string;
+  /** Pixel width of `thumbnail`, when the feed gives it. */
+  thumbnailWidth?: number;
+  /** Pixel height of `thumbnail`, when the feed gives it. */
+  thumbnailHeight?: number;
   /** Player URL for an iframe (`media:embed`), e.g. a PeerTube video. */
   embed?: string;
   source?: FeedSource;

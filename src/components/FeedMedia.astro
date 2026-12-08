@@ -9,6 +9,10 @@ interface Props {
 }
 
 const { media, sensitiveLabel, classList = {} } = Astro.props;
+
+// Videos always get a size so the player reserves its space before it loads;
+// 16:9 when the feed doesn't say. `loading` isn't in Astro's media types yet.
+const lazy = { loading: "lazy" };
 ---
 
 <div class={classList.post__media}>
@@ -19,6 +23,8 @@ const { media, sensitiveLabel, classList = {} } = Astro.props;
           class={classList.post__media__item}
           src={m.url}
           alt={m.description}
+          width={m.width}
+          height={m.height}
           loading="lazy"
         />
       ) : m.medium === "video" ? (
@@ -26,8 +32,11 @@ const { media, sensitiveLabel, classList = {} } = Astro.props;
           class={classList.post__media__item}
           src={m.url}
           poster={m.thumbnail}
+          width={m.width ?? 640}
+          height={m.height ?? 360}
           controls
           preload="none"
+          {...lazy}
         />
       ) : m.medium === "audio" ? (
         <audio
@@ -35,6 +44,7 @@ const { media, sensitiveLabel, classList = {} } = Astro.props;
           src={m.url}
           controls
           preload="none"
+          {...lazy}
         />
       ) : (
         <ExternalLink class={classList.post__media__item} href={m.url}>
