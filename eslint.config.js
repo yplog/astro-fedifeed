@@ -19,5 +19,15 @@ export default tseslint.config(
     files: ["src/components/FeedMedia.astro"],
     rules: { "astro/jsx-a11y/media-has-caption": "off" },
   },
+  {
+    // Scrollable code blocks are focusable named regions, so keyboard users can scroll them.
+    files: ["example/**"],
+    rules: {
+      "astro/jsx-a11y/no-noninteractive-tabindex": [
+        "error",
+        { roles: ["tabpanel", "region"] },
+      ],
+    },
+  },
   prettier,
 );

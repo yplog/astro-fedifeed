@@ -38,9 +38,13 @@ const classList = {
     <section class="platforms">
       <div class="platform">
         <h2>Mastodon</h2>
-        <pre>&lt;FediFeed
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Mastodon example code"
+        ><code>&lt;FediFeed
   account="@Mastodon@mastodon.social"
-  header tags limit=&#123;1&#125; /&gt;</pre>
+  header tags limit=&#123;1&#125; /&gt;</code></pre>
         <FediFeed
           account="@Mastodon@mastodon.social"
           header
@@ -52,9 +56,13 @@ const classList = {
 
       <div class="platform">
         <h2>Pixelfed</h2>
-        <pre>&lt;FediFeed platform="pixelfed"
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="Pixelfed example code"
+        ><code>&lt;FediFeed platform="pixelfed"
   account="@dansup@pixelfed.social"
-  header tags limit=&#123;1&#125; /&gt;</pre>
+  header tags limit=&#123;1&#125; /&gt;</code></pre>
         <FediFeed
           platform="pixelfed"
           account="@dansup@pixelfed.social"
@@ -67,9 +75,13 @@ const classList = {
 
       <div class="platform">
         <h2>PeerTube</h2>
-        <pre>&lt;FediFeed
+        <pre
+          tabindex="0"
+          role="region"
+          aria-label="PeerTube example code"
+        ><code>&lt;FediFeed
   channel="@blender_studio@video.blender.org"
-  header limit=&#123;1&#125; /&gt;</pre>
+  header limit=&#123;1&#125; /&gt;</code></pre>
         <FediFeed
           channel="@blender_studio@video.blender.org"
           header
@@ -81,7 +93,11 @@ const classList = {
 
     <section class="demo">
       <h2>Filtered by tag, with media only (Mastodon)</h2>
-      <pre>&lt;FediFeed account="@Mastodon@mastodon.social" tag="Plushtodon" onlyWithMedia limit=&#123;2&#125; /&gt;</pre>
+      <pre
+        tabindex="0"
+        role="region"
+        aria-label="Tag filter example code"
+      ><code>&lt;FediFeed account="@Mastodon@mastodon.social" tag="Plushtodon" onlyWithMedia limit=&#123;2&#125; /&gt;</code></pre>
       <FediFeed
         account="@Mastodon@mastodon.social"
         tag="Plushtodon"
@@ -93,7 +109,11 @@ const classList = {
 
     <section class="demo">
       <h2>Several accounts, merged</h2>
-      <pre>&lt;FediFeed account=&#123;["@Mastodon@mastodon.social", "@Gargron@mastodon.social"]&#125; limit=&#123;4&#125; /&gt;</pre>
+      <pre
+        tabindex="0"
+        role="region"
+        aria-label="Merged feeds example code"
+      ><code>&lt;FediFeed account=&#123;["@Mastodon@mastodon.social", "@Gargron@mastodon.social"]&#125; limit=&#123;4&#125; /&gt;</code></pre>
       <FediFeed
         account={["@Mastodon@mastodon.social", "@Gargron@mastodon.social"]}
         limit={4}
